@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 G = 9.80665
 CNHeight = 533.3
 GroundDensity = 1.225
-CNMass = 118000000
+CNMass = 117910000
 
 HydrogenDensity = 0.08375
 
@@ -43,7 +43,7 @@ def EquilibriumHeight(r):
 
 class Sim:
     def __init__(self, r):
-        h = CNHeight + (r / 2) 
+        h = CNHeight + (r) 
         v = 0
         t = 0
 
@@ -123,7 +123,7 @@ fig3, ax3 = plt.subplots()
 ax3.plot(radiusList, flightTimeList, color="red")
 
 ax3.set_xlabel("Radius")
-ax3.set_ylabel("Time to Equilibrium Height")
+ax3.set_ylabel("First Equilibrium Crossing Time")
 
 plt.show()
 
