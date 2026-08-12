@@ -125,6 +125,31 @@ ax3.plot(radiusList, flightTimeList, color="red")
 ax3.set_xlabel("Radius")
 ax3.set_ylabel("First Equilibrium Crossing Time")
 
+
+fig4, ax4 = plt.subplots()
+
+
+timestep = 5
+sim2_low_fidelity = Sim(320)
+timestep = 15
+sim2_low_fidelity_2 = Sim(320)
+timestep = 25
+sim2_lower_fidelity = Sim(320)
+timestep = 0.1
+sim2_best_fidelity = Sim(320)
+
+
+ax4.plot(sim2_lower_fidelity.timeList, sim2_lower_fidelity.heightList, label = r'$\Delta$t = 25' + "s", color="blue")
+ax4.plot(sim2_low_fidelity_2.timeList, sim2_low_fidelity_2.heightList, label = r'$\Delta$t = 15' + "s", color="green")
+ax4.plot(sim2_low_fidelity.timeList, sim2_low_fidelity.heightList, label = r'$\Delta$t = 5' + "s", color="red")
+ax4.plot(sim2.timeList, sim2.heightList, label = r'$\Delta$t = 1' + "s", color="black")
+# ax4.plot(sim2_best_fidelity.timeList, sim2_best_fidelity.heightList, label = r'$\Delta$t = 0.1' + "s", color="black")
+ax4.legend()
+
+ax4.set_xlabel("Time")
+ax4.set_ylabel("Height")
+
+
 plt.show()
 
     
